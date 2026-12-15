@@ -11,6 +11,7 @@ Two years of pharmacy sales, modelled as a star schema in MySQL and analysed to 
 ## Contents
 
 - [Key findings](#key-findings)
+- [Tableau dashboards](#tableau-dashboards)
 - [Recommendations](#recommendations)
 - [Data model](#data-model)
 - [Run it yourself](#run-it-yourself)
@@ -52,6 +53,21 @@ Fiscal years run from April to March. Net revenue = quantity × selling rate −
 ![Monthly net revenue for both fiscal years](images/monthly_revenue.png)
 
 **5. The two best-selling products depend on weaker suppliers.** Gliclazide 80mg and Linagliptin 5mg come from vendors with fill rates of 79% and 76%, against an average of 87%.
+
+## Tableau dashboards
+
+The main outcome of the internship was a set of four linked dashboards with 19 KPIs. I presented them to the manager, the project lead and my analyst mentor.
+
+| Dashboard | What it answers | Main views |
+|---|---|---|
+| **Executive** | How is the business doing overall? | Revenue, gross sales, gross profit, invoices, monthly trend, region and category split, top stores |
+| **Product** | What sells, and what earns? | Average margin, basket value, prescription against over-the-counter share, top products |
+| **Store performance** | Which stores and formats do well? | Profit per store, store type, cluster, store efficiency, six-month revenue forecast |
+| **Supply chain** | Can suppliers be relied on? | Fill rate, lead time, vendor rating, top vendors, rating against fill rate |
+
+Every page has year-on-year comparisons, a date range control and a switch between revenue, profit and invoices.
+
+**Workbook:** [`tableau/pharmacy_sales_dashboard.twb`](tableau/pharmacy_sales_dashboard.twb). It holds the layout and formulas but no data, so charts stay empty until it is linked to the four CSVs in `data/`. If Tableau asks for a missing extract or file, point it to that folder.
 
 ## Recommendations
 
@@ -174,6 +190,8 @@ The last three would need answers from the business if this were real data. They
 │   ├── generate_sample_data.py   made-up data with the same columns
 │   ├── make_charts.py            charts used in this README
 │   └── export_for_tableau.sh     file export for Tableau Public
+├── tableau/
+│   └── pharmacy_sales_dashboard.twb   four dashboards (no data inside)
 ├── images/
 └── data/                         CSVs go here (not published)
 ```
