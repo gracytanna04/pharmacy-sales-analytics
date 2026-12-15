@@ -4,17 +4,21 @@ USE pharmacy_sales;
 -- Q1. How did the business do year on year?
 SELECT * FROM vw_kpi_by_year;
 
--- Q2. Which regions drove the change? (swap "region" for category, store_type or brand to reuse)
+-- Q2. Which regions drove the change, and was it fewer invoices or smaller ones?
 WITH r AS (
     SELECT region,
            SUM(IF(fiscal_year = '2022-23', net_revenue, 0)) AS fy23,
-           SUM(IF(fiscal_year = '2023-24', net_revenue, 0)) AS fy24
+           SUM(IF(fiscal_year = '2023-24', net_revenue, 0)) AS fy24,
+           SUM(fiscal_year = '2022-23') AS inv23,
+           SUM(fiscal_year = '2023-24') AS inv24
     FROM vw_sales GROUP BY region
 )
 SELECT region, fy23, fy24,
        ROUND(fy24 - fy23)                                          AS change_inr,
        ROUND(100 * (fy24 / fy23 - 1), 1)                           AS yoy_pct,
-       ROUND(100 * (fy24 - fy23) / SUM(fy24 - fy23) OVER (), 1)    AS pct_of_total_change
+       ROUND(100 * (fy24 - fy23) / SUM(fy24 - fy23) OVER (), 1)    AS pct_of_total_change,
+       ROUND(100 * (inv24 / inv23 - 1), 1)                         AS invoices_yoy_pct,
+       ROUND(100 * ((fy24 / inv24) / (fy23 / inv23) - 1), 1)       AS avg_invoice_yoy_pct
 FROM r ORDER BY change_inr;
 
 -- Q3. Same question by product category.

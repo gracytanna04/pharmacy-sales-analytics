@@ -2,7 +2,7 @@
 
 Two years of pharmacy sales, modelled as a star schema in MySQL and analysed to answer one question: **why did revenue fall 5.6% in a year?**
 
-**Short answer:** customers bought less per visit, not less often. The number of invoices stayed flat, while the average invoice fell 5.4%. North and South lost the most revenue by region, and Diabetes products lost the most by category.
+**Short answer:** overall, the number of invoices stayed flat and the average invoice fell 5.4%. Two regions drove most of it for different reasons: North lost invoices, while South's invoices got smaller. Diabetes products lost the most by category.
 
 > **About the data.** This is a sample dataset from my data analyst internship at Ethics Infotech (May to July 2026). It does not describe a real pharmacy chain, and the original files are not published here. A script creates made-up files with the same columns, so you can still run everything.
 
@@ -32,9 +32,16 @@ Two years of pharmacy sales, modelled as a star schema in MySQL and analysed to 
 
 Fiscal years run from April to March. Net revenue = quantity × selling rate − discount, before GST.
 
-**1. The fall is about basket size, not footfall.** Invoices barely moved, but each one was worth less.
+**1. Overall, invoices got smaller, not fewer.** The invoice count barely moved, but each one was worth less.
 
-**2. Two regions explain most of it.** North and South together account for about 91% of the net fall. West grew.
+**2. Two regions explain most of it, for opposite reasons.** North and South together account for about 91% of the net fall. The company-wide average hides this.
+
+| Region | Net revenue | Invoices | Average invoice |
+|---|---:|---:|---:|
+| North | -10.0% | **-10.5%** | +0.6% |
+| South | -9.9% | +0.9% | **-10.7%** |
+| East | -4.1% | -1.4% | -2.7% |
+| West | +2.1% | +13.5% | -10.0% |
 
 ![Change in net revenue by region](images/region_change.png)
 
@@ -50,7 +57,7 @@ Fiscal years run from April to March. Net revenue = quantity × selling rate −
 
 1. **Protect the best-sellers first.** Find a second supplier for top products whose vendor fills less than 80% of orders.
 2. **Stock up before August,** because the peak season carries nearly half the year.
-3. **Look into Diabetes sales in North and South** before spending on new customers, since visits have not dropped.
+3. **Treat North and South differently.** North needs its invoice count back; South needs larger baskets. Check Diabetes products first in both.
 4. **Start recording daily stock levels.** Without them, nobody can tell a stock-out from falling demand.
 
 ## Data model
