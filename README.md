@@ -31,6 +31,8 @@ Two years of pharmacy sales, modelled as a star schema in MySQL and analysed to 
 | Average invoice value | ₹3,851 | ₹3,643 | **-5.4%** |
 | Gross margin | 28.1% | 28.1% | no change |
 
+![Executive dashboard for FY 2023-24](images/dashboard_executive.png)
+
 Fiscal years run from April to March. Net revenue = quantity × selling rate − discount, before GST.
 
 **1. Overall, invoices got smaller, not fewer.** The invoice count barely moved, but each one was worth less.
@@ -52,7 +54,7 @@ Fiscal years run from April to March. Net revenue = quantity × selling rate −
 
 ![Monthly net revenue for both fiscal years](images/monthly_revenue.png)
 
-**5. The two best-selling products depend on weaker suppliers.** Gliclazide 80mg and Linagliptin 5mg come from vendors with fill rates of 79% and 76%, against an average of 87%.
+**5. The two best-selling individual products depend on weaker suppliers.** Counted by product ID over both years, Gliclazide 80mg and Linagliptin 5mg come from vendors with fill rates of 79% and 76%, against an average of 87%. (The dashboard ranks products by name for 2023-24 only, so its order differs.)
 
 ## Tableau dashboards
 
@@ -66,6 +68,18 @@ The main outcome of the internship was a set of four linked dashboards with 19 K
 | **Supply chain** | Can suppliers be relied on? | Fill rate, lead time, vendor rating, top vendors, rating against fill rate |
 
 Every page has year-on-year comparisons, a date range control and a switch between revenue, profit and invoices.
+
+### Product analytics
+
+![Product dashboard](images/dashboard_product.png)
+
+### Store performance
+
+![Store dashboard with a six-month forecast](images/dashboard_store.png)
+
+### Supply chain
+
+![Supply chain dashboard](images/dashboard_supply_chain.png)
 
 **Workbook:** [`tableau/pharmacy_sales_dashboard.twb`](tableau/pharmacy_sales_dashboard.twb). It holds the layout and formulas but no data, so charts stay empty until it is linked to the four CSVs in `data/`. If Tableau asks for a missing extract or file, point it to that folder.
 
