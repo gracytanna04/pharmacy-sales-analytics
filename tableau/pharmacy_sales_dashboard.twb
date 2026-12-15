@@ -867,7 +867,7 @@
       </column>
       <column caption='Area Sq Ft' datatype='integer' name='[AreaSqFt]' role='measure' type='quantitative' />
       <column datatype='string' name='[Brand]' role='dimension' type='nominal' />
-      <column caption='current year total revenue' datatype='real' name='[Calculation_0110178993438729]' role='measure' type='quantitative'>
+      <column caption='top store revenue' datatype='real' name='[Calculation_TopStoreRevenue1]' role='measure' type='quantitative'><calculation class='tableau' formula='{FIXED : MAX({FIXED [StoreID (DimStore.csv)] : SUM(IF [InvoiceDate] &gt;= [Calculation_0110179007782926] AND [InvoiceDate] &lt;= [Calculation_0110179009769487] THEN ([QtySold] * [SalesRate]) - [DiscountAmount] END)})}' /></column><column caption='current year total revenue' datatype='real' name='[Calculation_0110178993438729]' role='measure' type='quantitative'>
         <calculation class='tableau' formula='{FIXED : SUM(&#10;  IF [InvoiceDate] &gt;= [Calculation_0110179007782926] &#10;     AND [InvoiceDate] &lt;= [Calculation_0110179009769487]&#10;  THEN ([QtySold] * [SalesRate]) - [DiscountAmount]&#10;  END)}' />
       </column>
       <column caption='previous year value' datatype='real' name='[Calculation_0110178993635338]' role='measure' type='quantitative'>
@@ -1021,13 +1021,13 @@
         <calculation class='tableau' formula='{ FIXED :&#10;COUNTD(&#10;    IF&#10;        [InvoiceDate] &gt;= [Calculation_0110179007782926]&#10;        AND [InvoiceDate] &lt;= [Calculation_0110179009769487]&#10;    THEN&#10;        [VendorID]&#10;    END&#10;)&#10;}' />
       </column>
       <column caption='current year active VENDOR' datatype='integer' name='[current year active skus  (copy)_0457901270728708]' role='measure' type='quantitative'>
-        <calculation class='tableau' formula='{ FIXED :&#10;COUNTD(&#10;    IF&#10;        [InvoiceDate] &gt;= [Calculation_0110179007782926]&#10;        AND [InvoiceDate] &lt;= [Calculation_0110179009769487]&#10;        AND [Status] = &quot;Active&quot;&#10;    THEN&#10;        [VendorID]&#10;    END&#10;)&#10;}' />
+        <calculation class='tableau' formula='{ FIXED :&#10;COUNTD(&#10;    IF&#10;        [InvoiceDate] &gt;= [Calculation_0110179007782926]&#10;        AND [InvoiceDate] &lt;= [Calculation_0110179009769487]&#10;        AND [Status (DimVendor.csv)] = &quot;Active&quot;&#10;    THEN&#10;        [VendorID]&#10;    END&#10;)&#10;}' />
       </column>
       <column caption='current year total invoice ' datatype='integer' name='[current year active stores  (copy)_0239853725732865]' role='measure' type='quantitative'>
         <calculation class='tableau' formula='{ FIXED :&#10;COUNTD(&#10;    IF&#10;        [InvoiceDate] &gt;= [Calculation_0110179007782926]&#10;        AND [InvoiceDate] &lt;= [Calculation_0110179009769487]&#10;    THEN&#10;        [InvoiceNo]&#10;    END&#10;)&#10;}' />
       </column>
       <column caption='current year active skus ' datatype='integer' name='[current year active stores  (copy)_0239853731389455]' role='measure' type='quantitative'>
-        <calculation class='tableau' formula='{ FIXED :&#10;COUNTD(&#10;    IF&#10;        [InvoiceDate] &gt;= [Calculation_0110179007782926]&#10;        AND [InvoiceDate] &lt;= [Calculation_0110179009769487]&#10;        AND [Status] = &quot;Active&quot;&#10;    THEN&#10;        [ProductID]&#10;    END&#10;)&#10;}' />
+        <calculation class='tableau' formula='{ FIXED :&#10;COUNTD(&#10;    IF&#10;        [InvoiceDate] &gt;= [Calculation_0110179007782926]&#10;        AND [InvoiceDate] &lt;= [Calculation_0110179009769487]&#10;    THEN&#10;        [ProductID]&#10;    END&#10;)&#10;}' />
       </column>
       <column caption='TEXT FOR CURRENT YEAR RATING ' datatype='string' name='[current year active stores  (copy)_0457901299904531]' role='measure' type='nominal'>
         <calculation class='tableau' formula='STR(ROUND([current year avg fill rate  (copy)_0457901275611146],2)) + &quot; / 5&quot;' />
@@ -3771,7 +3771,7 @@
             <format attr='tick-color' scope='rows' value='#00000000' />
           </style-rule>
           <style-rule element='cell'>
-            <format attr='text-format' field='[federated.191jn8x0u1hgd215lt28202v6icy].[usr:yoy% sales  (copy)_0223773283291141:qk]' value='p0.00%' />
+            <format attr='text-format' field='[federated.191jn8x0u1hgd215lt28202v6icy].[usr:yoy% sales  (copy)_0223773283291141:qk]' value='*0.00%;0.00%' />
             <format attr='text-format' field='[federated.191jn8x0u1hgd215lt28202v6icy].[usr:current year total revenue (copy)_0223773283024899:qk]' value='C16393%' />
           </style-rule>
           <style-rule element='dropline'>
@@ -3986,7 +3986,7 @@
             <format attr='display' class='0' field='[federated.191jn8x0u1hgd215lt28202v6icy].[sum:Calculation_4671360632373249:qk]' scope='cols' value='false' />
           </style-rule>
           <style-rule element='cell'>
-            <format attr='text-format' field='[federated.191jn8x0u1hgd215lt28202v6icy].[sum:current year avg basket value  (copy)_0239853729394696:qk]' value='C16393%' />
+            <format attr='text-format' field='[federated.191jn8x0u1hgd215lt28202v6icy].[sum:current year avg basket value  (copy)_0239853729394696:qk]' value='n#,##0;-#,##0' />
           </style-rule>
           <style-rule element='gridline'>
             <format attr='stroke-size' value='0' />
@@ -5263,7 +5263,7 @@
               <calculation class='tableau' formula='IF [yoy% sales (copy)_0239853730816014] &gt;= 0 THEN&#10;&quot;▲&quot; + STR(ROUND([yoy% sales (copy)_0239853730816014]*100,1)) + &quot;%&quot;&#10;ELSE&#10;&quot;▼&quot; + STR(ABS(ROUND([yoy% sales (copy)_0239853730816014]*100,1))) + &quot;%&quot;&#10;END' />
             </column>
             <column caption='current year active skus ' datatype='integer' name='[current year active stores  (copy)_0239853731389455]' role='measure' type='quantitative'>
-              <calculation class='tableau' formula='{ FIXED :&#10;COUNTD(&#10;    IF&#10;        [InvoiceDate] &gt;= [Calculation_0110179007782926]&#10;        AND [InvoiceDate] &lt;= [Calculation_0110179009769487]&#10;        AND [Status] = &quot;Active&quot;&#10;    THEN&#10;        [ProductID]&#10;    END&#10;)&#10;}' />
+              <calculation class='tableau' formula='{ FIXED :&#10;COUNTD(&#10;    IF&#10;        [InvoiceDate] &gt;= [Calculation_0110179007782926]&#10;        AND [InvoiceDate] &lt;= [Calculation_0110179009769487]&#10;    THEN&#10;        [ProductID]&#10;    END&#10;)&#10;}' />
             </column>
             <column caption='current year avg basket value ' datatype='real' name='[current year sales  (copy)_0239853728296966]' role='measure' type='quantitative'>
               <calculation class='tableau' formula='{ FIXED :&#10;SUM(&#10;    IF [InvoiceDate] &gt;= [Calculation_0110179007782926]&#10;    AND [InvoiceDate] &lt;= [Calculation_0110179009769487]&#10;    THEN&#10;        [MRP] * [QtySold]&#10;    END&#10;)&#10;}&#10;/&#10;{ FIXED :&#10;COUNTD(&#10;    IF [InvoiceDate] &gt;= [Calculation_0110179007782926]&#10;    AND [InvoiceDate] &lt;= [Calculation_0110179009769487]&#10;    THEN&#10;        [InvoiceNo]&#10;    END&#10;)&#10;}' />
@@ -5444,7 +5444,7 @@
           </style-rule>
           <style-rule element='cell'>
             <format attr='text-format' field='[federated.191jn8x0u1hgd215lt28202v6icy].[usr:current year total revenue (copy)_0223773284474887:qk]' value='p0.00%' />
-            <format attr='text-format' field='[federated.191jn8x0u1hgd215lt28202v6icy].[usr:yoy% revenue (copy)_0223773281742850:qk]' value='p0.00%' />
+            <format attr='text-format' field='[federated.191jn8x0u1hgd215lt28202v6icy].[usr:yoy% revenue (copy)_0223773281742850:qk]' value='*0.00%;0.00%' />
           </style-rule>
           <style-rule element='header'>
             <format attr='border-width' data-class='total' value='0' />
@@ -6494,9 +6494,7 @@
           <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (arrow feild )]'>
             <groupfilter function='level-members' level='[Calculation_0110178993905676]' user:ui-action-filter='[Action6_A3F795D1E25B4FF3B43A047A2EE6BAB9]' user:ui-enumeration='all' user:ui-marker='enumerate' />
           </filter>
-          <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (arrow feild basket value )]'>
-            <groupfilter function='member' level='[arrow feild total qty  (copy)_0239853730402316]' member='&quot;▼6.4\%&quot;' user:ui-action-filter='[Action6_A3F795D1E25B4FF3B43A047A2EE6BAB9]' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
-          </filter>
+          <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (arrow feild basket value )]'><groupfilter function='level-members' level='[arrow feild total qty  (copy)_0239853730402316]' user:ui-action-filter='[Action6_A3F795D1E25B4FF3B43A047A2EE6BAB9]' user:ui-enumeration='all' user:ui-marker='enumerate' /></filter>
           <slices>
             <column>[federated.191jn8x0u1hgd215lt28202v6icy].[Action (arrow feild basket value )]</column>
             <column>[federated.191jn8x0u1hgd215lt28202v6icy].[Action (Store Type)]</column>
@@ -6513,7 +6511,7 @@
           </style-rule>
           <style-rule element='cell'>
             <format attr='text-format' field='[federated.191jn8x0u1hgd215lt28202v6icy].[sum:previous year avg invoice value  (copy)_0239853739364370:qk]' value='c&quot;₹&quot;#,##0.00;-&quot;₹&quot;#,##0.00' />
-            <format attr='text-format' field='[federated.191jn8x0u1hgd215lt28202v6icy].[sum:yoy% avg revenue per sku  (copy)_0239853739593747:qk]' value='p0.00%' />
+            <format attr='text-format' field='[federated.191jn8x0u1hgd215lt28202v6icy].[sum:yoy% avg revenue per sku  (copy)_0239853739593747:qk]' value='*0.00%;0.00%' />
           </style-rule>
           <style-rule element='gridline'>
             <format attr='stroke-size' scope='cols' value='0' />
@@ -6742,7 +6740,7 @@
             </column>
           </datasource-dependencies>
           <datasource-dependencies datasource='federated.191jn8x0u1hgd215lt28202v6icy'>
-            <column caption='current year total revenue' datatype='real' name='[Calculation_0110178993438729]' role='measure' type='quantitative'>
+            <column caption='top store revenue' datatype='real' name='[Calculation_TopStoreRevenue1]' role='measure' type='quantitative'><calculation class='tableau' formula='{FIXED : MAX({FIXED [StoreID (DimStore.csv)] : SUM(IF [InvoiceDate] &gt;= [Calculation_0110179007782926] AND [InvoiceDate] &lt;= [Calculation_0110179009769487] THEN ([QtySold] * [SalesRate]) - [DiscountAmount] END)})}' /></column><column caption='current year total revenue' datatype='real' name='[Calculation_0110178993438729]' role='measure' type='quantitative'>
               <calculation class='tableau' formula='{FIXED : SUM(&#10;  IF [InvoiceDate] &gt;= [Calculation_0110179007782926] &#10;     AND [InvoiceDate] &lt;= [Calculation_0110179009769487]&#10;  THEN ([QtySold] * [SalesRate]) - [DiscountAmount]&#10;  END)}' />
             </column>
             <column caption='previous year value' datatype='real' name='[Calculation_0110178993635338]' role='measure' type='quantitative'>
@@ -6781,7 +6779,7 @@
             <column caption='previous year avg invoice value ' datatype='real' name='[previous year value (copy)_0223773296082964]' role='measure' type='quantitative'>
               <calculation class='tableau' formula='{&#10;FIXED :&#10;&#10;SUM(&#10;IF [InvoiceDate] &gt;= DATEADD(&apos;year&apos;,-1,[Calculation_0110179007782926])&#10;AND [InvoiceDate] &lt;= DATEADD(&apos;year&apos;,-1,[Calculation_0110179009769487])&#10;THEN&#10;([SalesRate] * [QtySold]) - [DiscountAmount]&#10;END&#10;)&#10;&#10;/&#10;&#10;COUNTD(&#10;IF [InvoiceDate] &gt;= DATEADD(&apos;year&apos;,-1,[Calculation_0110179007782926])&#10;AND [InvoiceDate] &lt;= DATEADD(&apos;year&apos;,-1,[Calculation_0110179009769487])&#10;THEN&#10;[InvoiceNo]&#10;END&#10;)&#10;&#10;}' />
             </column>
-            <column-instance column='[Calculation_0110178993438729]' derivation='Sum' name='[sum:Calculation_0110178993438729:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_TopStoreRevenue1]' derivation='Sum' name='[sum:Calculation_TopStoreRevenue1:qk]' pivot='key' type='quantitative' />
             <column-instance column='[Calculation_4671360632373249]' derivation='Sum' name='[sum:Calculation_4671360632373249:qk]' pivot='key' type='quantitative' />
             <column-instance column='[InvoiceDate]' derivation='Month-Trunc' name='[tmn:InvoiceDate:ok]' pivot='key' type='ordinal' />
             <column caption='yoy% avg invoice value ' datatype='real' name='[yoy% avg revenue per sku  (copy)_0239853739593747]' role='measure' type='quantitative'>
@@ -6826,7 +6824,7 @@
             <format attr='display' class='0' field='[federated.191jn8x0u1hgd215lt28202v6icy].[sum:Calculation_4671360632373249:qk]' scope='cols' value='false' />
           </style-rule>
           <style-rule element='cell'>
-            <format attr='text-format' field='[federated.191jn8x0u1hgd215lt28202v6icy].[sum:Calculation_0110178993438729:qk]' value='C16393%' />
+            <format attr='text-format' field='[federated.191jn8x0u1hgd215lt28202v6icy].[sum:Calculation_TopStoreRevenue1:qk]' value='C16393%' />
           </style-rule>
           <style-rule element='gridline'>
             <format attr='stroke-size' value='0' />
@@ -6840,7 +6838,7 @@
             </view>
             <mark class='Text' />
             <encodings>
-              <text column='[federated.191jn8x0u1hgd215lt28202v6icy].[sum:Calculation_0110178993438729:qk]' />
+              <text column='[federated.191jn8x0u1hgd215lt28202v6icy].[sum:Calculation_TopStoreRevenue1:qk]' />
             </encodings>
             <customized-tooltip>
               <formatted-text />
@@ -6848,7 +6846,7 @@
             <customized-label>
               <formatted-text>
                 <run>Æ&#10;&#10;</run>
-                <run bold='true' fontcolor='#141a59' fontname='Arima Koshi' fontsize='20'><![CDATA[<[federated.191jn8x0u1hgd215lt28202v6icy].[sum:Calculation_0110178993438729:qk]>]]></run>
+                <run bold='true' fontcolor='#141a59' fontname='Arima Koshi' fontsize='20'><![CDATA[<[federated.191jn8x0u1hgd215lt28202v6icy].[sum:Calculation_TopStoreRevenue1:qk]>]]></run>
                 <run>Æ&#10;&#10;</run>
               </formatted-text>
             </customized-label>
@@ -6971,9 +6969,7 @@
           <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (arrow feild avg invoice value )]'>
             <groupfilter function='level-members' level='[arrow feild basket value  (copy)_0239853740036116]' user:ui-action-filter='[Action6_A3F795D1E25B4FF3B43A047A2EE6BAB9]' user:ui-enumeration='all' user:ui-marker='enumerate' />
           </filter>
-          <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (arrow feild basket value )]'>
-            <groupfilter function='member' level='[arrow feild total qty  (copy)_0239853730402316]' member='&quot;▼6.4\%&quot;' user:ui-action-filter='[Action6_A3F795D1E25B4FF3B43A047A2EE6BAB9]' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
-          </filter>
+          <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (arrow feild basket value )]'><groupfilter function='level-members' level='[arrow feild total qty  (copy)_0239853730402316]' user:ui-action-filter='[Action6_A3F795D1E25B4FF3B43A047A2EE6BAB9]' user:ui-enumeration='all' user:ui-marker='enumerate' /></filter>
           <slices>
             <column>[federated.191jn8x0u1hgd215lt28202v6icy].[Action (arrow feild basket value )]</column>
             <column>[federated.191jn8x0u1hgd215lt28202v6icy].[Action (arrow feild avg invoice value )]</column>
@@ -8103,14 +8099,12 @@
             <column caption='Vendor Name' datatype='string' name='[VendorName]' role='dimension' type='nominal' />
             <column caption='Vendor Type' datatype='string' name='[VendorType]' role='dimension' type='nominal' />
             <column caption='current year active VENDOR' datatype='integer' name='[current year active skus  (copy)_0457901270728708]' role='measure' type='quantitative'>
-              <calculation class='tableau' formula='{ FIXED :&#10;COUNTD(&#10;    IF&#10;        [InvoiceDate] &gt;= [Calculation_0110179007782926]&#10;        AND [InvoiceDate] &lt;= [Calculation_0110179009769487]&#10;        AND [Status] = &quot;Active&quot;&#10;    THEN&#10;        [VendorID]&#10;    END&#10;)&#10;}' />
+              <calculation class='tableau' formula='{ FIXED :&#10;COUNTD(&#10;    IF&#10;        [InvoiceDate] &gt;= [Calculation_0110179007782926]&#10;        AND [InvoiceDate] &lt;= [Calculation_0110179009769487]&#10;        AND [Status (DimVendor.csv)] = &quot;Active&quot;&#10;    THEN&#10;        [VendorID]&#10;    END&#10;)&#10;}' />
             </column>
             <column-instance column='[Calculation_4671360632373249]' derivation='Sum' name='[sum:Calculation_4671360632373249:qk]' pivot='key' type='quantitative' />
             <column-instance column='[current year active skus  (copy)_0457901270728708]' derivation='Sum' name='[sum:current year active skus  (copy)_0457901270728708:qk]' pivot='key' type='quantitative' />
           </datasource-dependencies>
-          <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (Cluster)]'>
-            <groupfilter function='member' level='[Cluster]' member='&quot;B&quot;' user:ui-action-filter='[Action5_D477320480974AD3ACE3D9831BC5AED3]' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
-          </filter>
+          <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (Cluster)]'><groupfilter function='level-members' level='[Cluster]' user:ui-action-filter='[Action5_D477320480974AD3ACE3D9831BC5AED3]' user:ui-enumeration='all' user:ui-marker='enumerate' /></filter>
           <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (Vendor Name)]'>
             <groupfilter function='level-members' level='[VendorName]' user:ui-action-filter='[Action5_D477320480974AD3ACE3D9831BC5AED3]' user:ui-enumeration='all' user:ui-marker='enumerate' />
           </filter>
@@ -8244,9 +8238,7 @@
               <calculation class='tableau' formula='([current year avg basket value  (copy)_0457901271982085] - [previous year avg invoice value  (copy)_0457901273878534]) / ABS([previous year avg invoice value  (copy)_0457901273878534])' />
             </column>
           </datasource-dependencies>
-          <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (Cluster)]'>
-            <groupfilter function='member' level='[Cluster]' member='&quot;B&quot;' user:ui-action-filter='[Action5_D477320480974AD3ACE3D9831BC5AED3]' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
-          </filter>
+          <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (Cluster)]'><groupfilter function='level-members' level='[Cluster]' user:ui-action-filter='[Action5_D477320480974AD3ACE3D9831BC5AED3]' user:ui-enumeration='all' user:ui-marker='enumerate' /></filter>
           <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (Vendor Name)]'>
             <groupfilter function='level-members' level='[VendorName]' user:ui-action-filter='[Action5_D477320480974AD3ACE3D9831BC5AED3]' user:ui-enumeration='all' user:ui-marker='enumerate' />
           </filter>
@@ -8267,7 +8259,7 @@
           </style-rule>
           <style-rule element='cell'>
             <format attr='text-format' field='[federated.191jn8x0u1hgd215lt28202v6icy].[usr:current year avg basket value  (copy)_0457901271982085:qk]' value='p0.00%' />
-            <format attr='text-format' field='[federated.191jn8x0u1hgd215lt28202v6icy].[usr:yoy% avg revenue per sku  (copy)_0457901274157063:qk]' value='p0.00%' />
+            <format attr='text-format' field='[federated.191jn8x0u1hgd215lt28202v6icy].[usr:yoy% avg revenue per sku  (copy)_0457901274157063:qk]' value='*0.00%;0.00%' />
           </style-rule>
           <style-rule element='refline'>
             <format attr='stroke-size' scope='cols' value='0' />
@@ -8385,9 +8377,7 @@
               <calculation class='tableau' formula='([current year avg RATING (copy)_0457901277630478] - [previous year avg RATING (copy)_0457901277761551]) / ABS([previous year avg RATING (copy)_0457901277761551])' />
             </column>
           </datasource-dependencies>
-          <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (Cluster)]'>
-            <groupfilter function='member' level='[Cluster]' member='&quot;B&quot;' user:ui-action-filter='[Action5_D477320480974AD3ACE3D9831BC5AED3]' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
-          </filter>
+          <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (Cluster)]'><groupfilter function='level-members' level='[Cluster]' user:ui-action-filter='[Action5_D477320480974AD3ACE3D9831BC5AED3]' user:ui-enumeration='all' user:ui-marker='enumerate' /></filter>
           <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (Vendor Name)]'>
             <groupfilter function='level-members' level='[VendorName]' user:ui-action-filter='[Action5_D477320480974AD3ACE3D9831BC5AED3]' user:ui-enumeration='all' user:ui-marker='enumerate' />
           </filter>
@@ -8407,7 +8397,7 @@
             <format attr='display' class='0' field='[federated.191jn8x0u1hgd215lt28202v6icy].[sum:Calculation_4671360632373249:qk]' scope='cols' value='false' />
           </style-rule>
           <style-rule element='cell'>
-            <format attr='text-format' field='[federated.191jn8x0u1hgd215lt28202v6icy].[usr:yoy% avg RATING (copy)_0457901277868048:qk]' value='p0.00%' />
+            <format attr='text-format' field='[federated.191jn8x0u1hgd215lt28202v6icy].[usr:yoy% avg RATING (copy)_0457901277868048:qk]' value='*0.00%;0.00%' />
           </style-rule>
           <style-rule element='gridline'>
             <format attr='stroke-size' scope='cols' value='0' />
@@ -8518,9 +8508,7 @@
               <calculation class='tableau' formula='([current year avg fill rate  (copy)_0457901275611146] - [previous year avg fill rate  (copy)_0457901275750411]) / ABS([previous year avg fill rate  (copy)_0457901275750411])' />
             </column>
           </datasource-dependencies>
-          <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (Cluster)]'>
-            <groupfilter function='member' level='[Cluster]' member='&quot;B&quot;' user:ui-action-filter='[Action5_D477320480974AD3ACE3D9831BC5AED3]' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
-          </filter>
+          <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (Cluster)]'><groupfilter function='level-members' level='[Cluster]' user:ui-action-filter='[Action5_D477320480974AD3ACE3D9831BC5AED3]' user:ui-enumeration='all' user:ui-marker='enumerate' /></filter>
           <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (Vendor Name)]'>
             <groupfilter function='level-members' level='[VendorName]' user:ui-action-filter='[Action5_D477320480974AD3ACE3D9831BC5AED3]' user:ui-enumeration='all' user:ui-marker='enumerate' />
           </filter>
@@ -8540,7 +8528,7 @@
             <format attr='display' class='0' field='[federated.191jn8x0u1hgd215lt28202v6icy].[sum:Calculation_4671360632373249:qk]' scope='cols' value='false' />
           </style-rule>
           <style-rule element='cell'>
-            <format attr='text-format' field='[federated.191jn8x0u1hgd215lt28202v6icy].[usr:yoy% avg fill rate  (copy)_0457901275844620:qk]' value='p0.00%' />
+            <format attr='text-format' field='[federated.191jn8x0u1hgd215lt28202v6icy].[usr:yoy% avg fill rate  (copy)_0457901275844620:qk]' value='*0.00%;0.00%' />
           </style-rule>
           <style-rule element='gridline'>
             <format attr='stroke-size' scope='rows' value='0' />
@@ -8638,9 +8626,7 @@
             <column-instance column='[Calculation_4671360632373249]' derivation='Sum' name='[sum:Calculation_4671360632373249:qk]' pivot='key' type='quantitative' />
             <column-instance column='[current year active skus  (copy)_0457901269630978]' derivation='Sum' name='[sum:current year active skus  (copy)_0457901269630978:qk]' pivot='key' type='quantitative' />
           </datasource-dependencies>
-          <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (Cluster)]'>
-            <groupfilter function='member' level='[Cluster]' member='&quot;B&quot;' user:ui-action-filter='[Action5_D477320480974AD3ACE3D9831BC5AED3]' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
-          </filter>
+          <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (Cluster)]'><groupfilter function='level-members' level='[Cluster]' user:ui-action-filter='[Action5_D477320480974AD3ACE3D9831BC5AED3]' user:ui-enumeration='all' user:ui-marker='enumerate' /></filter>
           <filter class='categorical' column='[federated.191jn8x0u1hgd215lt28202v6icy].[Action (Vendor Name)]'>
             <groupfilter function='level-members' level='[VendorName]' user:ui-action-filter='[Action5_D477320480974AD3ACE3D9831BC5AED3]' user:ui-enumeration='all' user:ui-marker='enumerate' />
           </filter>
