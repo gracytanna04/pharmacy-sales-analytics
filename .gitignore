@@ -1,0 +1,6 @@
+data/*.csv
+.DS_Store
+__pycache__/
+*.twb
+*.twbx
+data/*.tsv
